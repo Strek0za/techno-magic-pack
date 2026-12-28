@@ -4,7 +4,7 @@ import com.mojang.logging.LogUtils;
 import java.util.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.*;
-import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.*;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.TagKey;
@@ -30,9 +30,8 @@ public class BoomCargo {
     public static final String MARK = "boomcargo";
     static final Logger LOG = LogUtils.getLogger();
     static final TagKey<Block> STAY = TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(MARK, "stay"));
-    /** Mods whose blocks form structures or remember positions elsewhere, and mods this was not tested with. */
-    static final Set<String> STAY_MODS = Set.of("create", "createaddition", "waystones", "gravestone", "draconicevolution",
-            "thaumaturge", "create_thaumaturgy", "thaumaturgictinkerer", "twilightforest");
+    /** Mods whose blocks form structures or remember positions elsewhere. */
+    static final Set<String> STAY_MODS = Set.of("create", "createaddition", "create_thaumaturgy", "waystones", "gravestone", "draconicevolution");
     static final Map<Class<?>, Boolean> STRUCTURE = new HashMap<>();
 
     public BoomCargo() {
@@ -149,8 +148,19 @@ public class BoomCargo {
         if (be == null) return;
         be.setLevel(level);
         be.loadWithComponents(full, level.registryAccess());
-        for (ItemStack s : Block.getDrops(state, level, p, be)) Block.popResource(level, p, s);
-        if (be instanceof Container c) Containers.dropContents(level, p, c);
+        var ops = level.registryAccess().createSerializationContext(NbtOps.INSTANCE);
+        StringBuilder carried = new StringBuilder();
+        for (ItemStack s : Block.getDrops(state, level, p, be)) {
+            if (!s.isEmpty() && !s.getComponentsPatch().isEmpty())
+                carried.append(ItemStack.CODEC.encodeStart(ops, s).result().map(Object::toString).orElse(""));
+            Block.popResource(level, p, s);
+        }
+        // Shulker boxes and the like already carry their contents in the dropped item.
+        if (be instanceof Container c) for (int i = 0; i < c.getContainerSize(); i++) {
+            ItemStack s = c.getItem(i);
+            if (!s.isEmpty() && carried.indexOf("\"" + BuiltInRegistries.ITEM.getKey(s.getItem()) + "\"") < 0)
+                Containers.dropItemStack(level, p.getX(), p.getY(), p.getZ(), s);
+        }
         LOG.warn("No room for {} near {}, dropped it as an item", state, at);
     }
 }

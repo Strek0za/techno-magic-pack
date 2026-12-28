@@ -3,7 +3,7 @@ loaderVersion="[1,)"
 license="MIT"
 [[mods]]
 modId="boomcargo"
-version="1.0.0"
+version="1.1.0"
 displayName="Boom Cargo"
 description="Blocks with contents fly from explosions together with what is inside"
 [[mixins]]

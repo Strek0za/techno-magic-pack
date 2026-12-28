@@ -48,6 +48,122 @@
   {
    "id": "minecraft:jigsaw",
    "required": false
+  },
+  {
+   "id": "thaumaturge:infusion_matrix",
+   "required": false
+  },
+  {
+   "id": "thaumaturge:advanced_alchemical_furnace",
+   "required": false
+  },
+  {
+   "id": "thaumaturge:mirror",
+   "required": false
+  },
+  {
+   "id": "thaumaturge:mirror_essentia",
+   "required": false
+  },
+  {
+   "id": "thaumaturge:silverwood_node_log",
+   "required": false
+  },
+  {
+   "id": "thaumaturge:node_stabilizer",
+   "required": false
+  },
+  {
+   "id": "thaumaturge:node_stabilizer_advanced",
+   "required": false
+  },
+  {
+   "id": "thaumaturge:node_transducer",
+   "required": false
+  },
+  {
+   "id": "thaumaturge:mana_pod",
+   "required": false
+  },
+  {
+   "id": "thaumaturge:tube",
+   "required": false
+  },
+  {
+   "id": "thaumaturge:tube_buffer",
+   "required": false
+  },
+  {
+   "id": "thaumaturge:tube_filter",
+   "required": false
+  },
+  {
+   "id": "thaumaturge:tube_oneway",
+   "required": false
+  },
+  {
+   "id": "thaumaturge:tube_restrict",
+   "required": false
+  },
+  {
+   "id": "thaumaturge:tube_valve",
+   "required": false
+  },
+  {
+   "id": "thaumaturge:paving_stone_barrier",
+   "required": false
+  },
+  {
+   "id": "thaumaturge:paving_stone_travel",
+   "required": false
+  },
+  {
+   "id": "thaumaturgictinkerer:transvector_dislocator",
+   "required": false
+  },
+  {
+   "id": "thaumaturgictinkerer:transvector_interface",
+   "required": false
+  },
+  {
+   "id": "thaumaturgictinkerer:infused_farmland",
+   "required": false
+  },
+  {
+   "id": "thaumaturgictinkerer:infused_grain",
+   "required": false
+  },
+  {
+   "id": "thaumaturgictinkerer:mobilizer",
+   "required": false
+  },
+  {
+   "id": "thaumaturgictinkerer:mobilizer_relay",
+   "required": false
+  },
+  {
+   "id": "twilightforest:red_thread",
+   "required": false
+  },
+  {
+   "id": "twilightforest:sinister_spawner",
+   "required": false
+  },
+  {
+   "id": "twilightforest:carminite_builder",
+   "required": false
+  },
+  {
+   "id": "twilightforest:carminite_reactor",
+   "required": false
+  },
+  {
+   "id": "twilightforest:ghast_trap",
+   "required": false
+  },
+  {
+   "id": "twilightforest:moonworm",
+   "required": false
   }
  ]
 }
