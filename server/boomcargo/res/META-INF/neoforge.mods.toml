@@ -1,0 +1,16 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="MIT"
+[[mods]]
+modId="boomcargo"
+version="1.0.0"
+displayName="Boom Cargo"
+description="Blocks with contents fly from explosions together with what is inside"
+[[mixins]]
+config="boomcargo.mixins.json"
+[[dependencies.boomcargo]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.200,)"
+ordering="NONE"
+side="SERVER"

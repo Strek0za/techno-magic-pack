@@ -1,0 +1,53 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "#c:relocation_not_supported",
+   "required": false
+  },
+  {
+   "id": "minecraft:moving_piston",
+   "required": false
+  },
+  {
+   "id": "minecraft:spawner",
+   "required": false
+  },
+  {
+   "id": "minecraft:trial_spawner",
+   "required": false
+  },
+  {
+   "id": "minecraft:vault",
+   "required": false
+  },
+  {
+   "id": "minecraft:end_portal",
+   "required": false
+  },
+  {
+   "id": "minecraft:end_gateway",
+   "required": false
+  },
+  {
+   "id": "minecraft:command_block",
+   "required": false
+  },
+  {
+   "id": "minecraft:chain_command_block",
+   "required": false
+  },
+  {
+   "id": "minecraft:repeating_command_block",
+   "required": false
+  },
+  {
+   "id": "minecraft:structure_block",
+   "required": false
+  },
+  {
+   "id": "minecraft:jigsaw",
+   "required": false
+  }
+ ]
+}

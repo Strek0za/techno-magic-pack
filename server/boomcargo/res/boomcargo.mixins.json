@@ -1,0 +1,1 @@
+{"required":true,"package":"boomcargo.mixin","compatibilityLevel":"JAVA_21","mixins":["FallingMixin"],"injectors":{"defaultRequire":1}}
